@@ -1,0 +1,45 @@
+id: default
+groups: {}
+comments: []
+routes:
+  - id: zx7nIb
+    name: Web Applications Data
+    final: true
+    disabled: false
+    pipeline: WebServerData
+    description: ""
+    enableOutputExpression: false
+    filter: host=='haproxy' || host=='nginxweb' || host=='waf'
+    clones:
+      - {}
+    output: default
+  - id: ZSXlCM
+    name: Postgres Data
+    final: true
+    disabled: false
+    pipeline: PostgresFlatten
+    description: ""
+    enableOutputExpression: false
+    filter: host=='postgres'
+    clones: []
+    output: default
+  - id: fjfIU1
+    name: POS Data
+    final: true
+    disabled: false
+    pipeline: passthru
+    description: ""
+    enableOutputExpression: false
+    filter: host.includes("pos") || namespace=="pos" || namespace=="cribl"
+    clones: []
+    output: default
+  - id: default
+    name: default
+    final: true
+    disabled: false
+    pipeline: main
+    description: ""
+    enableOutputExpression: false
+    filter: "true"
+    clones: []
+    output: default

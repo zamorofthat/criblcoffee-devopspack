@@ -1,0 +1,56 @@
+asyncFuncTimeout: 1000
+streamtags: []
+functions:
+  - id: drop
+    filter: host!='haproxy' && host!='nginxweb' && host!='waf'
+    conf: {}
+    final: true
+  - id: serde
+    filter: "true"
+    conf:
+      mode: extract
+      type: json
+      srcField: _raw
+  - id: eval
+    filter: host=='nginxweb'
+    disabled: false
+    conf:
+      add:
+        - disabled: false
+          name: x_request_id
+          value: __e['x-request-id']
+      remove:
+        - __e['x-request-id']
+  - id: eval
+    filter: host=='waf'
+    disabled: false
+    conf:
+      add:
+        - disabled: false
+          name: x_request_id
+          value: __e['headers']['x-request-id']
+      remove:
+        - __e['headers']['x-request-id']
+  - id: eval
+    filter: host=='waf'
+    disabled: false
+    conf:
+      remove:
+        - __e['headers']['cf-visitor']
+  - id: flatten
+    filter: host=='waf'
+    disabled: false
+    conf:
+      fields:
+        - headers
+      prefix: ""
+      depth: 5
+      delimiter: _
+  - id: eval
+    filter: "true"
+    disabled: false
+    conf:
+      remove:
+        - _raw
+        - cribl_pipe
+groups: {}

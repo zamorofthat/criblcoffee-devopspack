@@ -1,0 +1,16 @@
+THLLaG:
+  sampleName: webapp.log
+  created: 1744139326991
+  size: 53047
+  numEvents: 20
+  description: filtered traffic for waf, haproxy, webapp
+hyPjJP:
+  sampleName: pos_MUC_demo.log.json
+  created: 1744139229715
+  size: 15963
+  numEvents: 40
+3bVlrK:
+  sampleName: az-devopssample.log
+  created: 1738097284662
+  size: 130240
+  numEvents: 100
